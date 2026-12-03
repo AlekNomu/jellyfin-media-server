@@ -50,7 +50,6 @@ A self-hosted media server in a single Docker Compose file: **Jellyfin**, the **
 </p>
 
 - **qBittorrent shares Gluetun's network** (`network_mode: service:gluetun`). If the VPN drops, qBittorrent has no Internet at all: your real IP never leaks.
-- Because of that, other containers reach qBittorrent at **`gluetun:8080`** (the Gluetun service name), not `qbittorrent:8080`. The old name `nordvpn` still works as an alias for existing installs.
 - Every service mounts `COMMON_PATH` at the **same path** as on the host, so download and media paths are identical everywhere and hardlinks work.
 
 ---
@@ -388,9 +387,6 @@ docker compose up -d
 
 > [!WARNING]
 > Always restart with `docker compose up -d` from this folder. Starting only a few services leaves the others stopped.
-
-> [!NOTE]
-> The VPN service used to be called `nordvpn`. If you installed an older version, run `docker compose up -d --remove-orphans` once after updating, so the old container is replaced by `gluetun`. Apps that still point to `nordvpn:8080` keep working.
 
 ---
 
